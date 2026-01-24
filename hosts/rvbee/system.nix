@@ -203,6 +203,7 @@ let
     curl
     v4l-utils
     openssh
+    sshpass # For automated Home Assistant SSH key setup
     glib-networking
     rclone
   ];
@@ -326,7 +327,7 @@ let
       systemctl --user set-environment GITHUB_TOKEN="$value"
     fi
   '';
-  # Script to setup OpenCode configuration with OpenRouter defaults
+  # Script to setup OpenCode configuration with MCP servers
   setupOpencodeConfigScript = pkgs.writeShellScript "setup-opencode-config" ''
     set -euo pipefail
     mkdir -p ${homeDir}/.config/opencode
@@ -335,11 +336,24 @@ let
       "$schema": "https://opencode.ai/config.json",
       "model": "anthropic/claude-sonnet-4.5",
       "autoupdate": true,
-      "theme": "opencode"
+      "theme": "opencode",
+      "mcp": {
+        "nixos": {
+          "type": "local",
+          "command": ["nix", "run", "github:utensils/mcp-nixos", "--"],
+          "enabled": true
+        },
+        "context7": {
+          "type": "remote",
+          "url": "https://mcp.context7.com/mcp",
+          "enabled": true
+        }
+      }
     }
     EOF
     chown ${userName}:${userGroup} ${homeDir}/.config/opencode/opencode.json
   '';
+
   # Script to set AMD EPP to performance at boot across all policies
   setEppPerformanceScript = pkgs.writeShellScript "set-epp-performance" ''
     set -euo pipefail
@@ -577,9 +591,9 @@ in
       };
     };
 
-    # Setup OpenCode configuration with OpenRouter defaults
+    # Setup OpenCode configuration with MCP servers
     user.services.setup-opencode-config = {
-      description = "Setup OpenCode configuration with OpenRouter defaults";
+      description = "Setup OpenCode configuration with MCP servers";
       after = [ "default.target" ];
       wantedBy = [ "default.target" ];
       serviceConfig = {
@@ -588,6 +602,7 @@ in
         ExecStart = "${setupOpencodeConfigScript}";
       };
     };
+
   };
 
   # Networking
@@ -782,7 +797,7 @@ in
     cp --remove-destination ${./scripts/waybar-dunst.sh} ${homeDir}/.config/waybar/scripts/waybar-dunst.sh
     cp --remove-destination ${./scripts/waybar-public-ip.sh} ${homeDir}/.config/waybar/scripts/waybar-public-ip.sh
     cp --remove-destination ${./scripts/waybar-amd-gpu.sh} ${homeDir}/.config/waybar/scripts/waybar-amd-gpu.sh
-    cp --remove-destination ${./scripts/waybar-weather.sh} ${homeDir}/.config/waybar/scripts/waybar-weather.sh
+    cp --remove-destination ${./scripts/waybar-openrouter.sh} ${homeDir}/.config/waybar/scripts/waybar-openrouter.sh
     cp --remove-destination ${./scripts/waybar-brightness.sh} ${homeDir}/.config/waybar/scripts/waybar-brightness.sh
     cp --remove-destination ${./scripts/waybar-btc.py} ${homeDir}/.config/waybar/scripts/waybar-btc.py
     # CoinGecko BTC-only
