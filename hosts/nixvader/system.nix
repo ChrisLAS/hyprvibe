@@ -154,7 +154,9 @@ in {
       hermesDesktopRemoteEntry
       hermes-desktop
       self.packages.${pkgs.stdenv.hostPlatform.system}.codexbar
-      self.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt-desktop
+      # Keep Nixvader's deployed launcher during the targeted Hermes rollout.
+      # The published native-Wayland launcher remains the default on other hosts.
+      (self.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt-desktop.override {preferNativeWayland = false;})
       kdePackages.dolphin
       kdePackages.ark
       kdePackages.kate
