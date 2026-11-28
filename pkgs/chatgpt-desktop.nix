@@ -7,6 +7,7 @@
   dpkg,
   patchelf,
   writeShellScript,
+  preferNativeWayland ? true,
 }: let
   version = "26.1007.21434";
   filename = "pool/main/c/chatgpt/chatgpt_${version}_amd64.deb";
@@ -104,7 +105,7 @@ in
     # windows become blurry under fractional compositor scaling (e.g. 1.5x).
     # Select Wayland explicitly when available; retain X11-only sessions and
     # pass user flags last so an explicit --ozone-platform override still works.
-    runScript = writeShellScript "chatgpt-desktop-launch" ''
+    runScript = if !preferNativeWayland then "/lib/chatgpt/ChatGPT" else writeShellScript "chatgpt-desktop-launch" ''
       args=()
       if [ -n "''${WAYLAND_DISPLAY:-}" ]; then
         args+=(--ozone-platform=wayland)
