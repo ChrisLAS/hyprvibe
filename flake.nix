@@ -20,9 +20,9 @@
     hyprland.url = "github:hyprwm/Hyprland";
     hyprland.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Tested Hex 3.1.1; share the host runtime so Mesa can load its Vulkan driver.
+    # Hex 3.5.2; share the host runtime so Mesa can load its Vulkan driver.
     hex = {
-      url = "github:anomalyco/hex/b0e7196c7b723e0e366b4e49167f2b2a50f62031";
+      url = "github:anomalyco/hex/7ae9c033e251cd197f07d8503b7cc647912ef13a";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
