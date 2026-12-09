@@ -61,10 +61,17 @@ Validation builds the exact committed candidate and checks NixOS assertions.
 shared Beads database migration is needed for this workflow.
 
 Nixvader uses `/home/chrisf/build/config` on `main` and systemd-boot. Nixstation
-uses `/home/chrisf/build/config/hyprvibe` on `rollout/opencode2-nixstation` and
-BIOS GRUB. Keep the deployed wrapper's owning-branch guard: the 2026-10-29
-main reconciliation can fast-forward that branch to the same published main
-revision, rather than weakening its policy or discarding host-specific fixes.
+uses BIOS GRUB. Publish Nixstation configuration changes on `main`. The
+installed updater still expects `rollout/opencode2-nixstation` in
+`/home/chrisf/build/config/hyprvibe`. From that branch in the owning checkout,
+fast-forward its deployment ref to the published `main` revision before
+starting a new validation.
+
+```console
+git fetch origin
+git merge --ff-only origin/main
+git push origin HEAD:refs/heads/rollout/opencode2-nixstation
+```
 
 Boot staging requires a clean owning checkout, exact published branch revision,
 matching validation receipt, retained output, dry activation and exact boot
