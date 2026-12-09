@@ -365,6 +365,28 @@
         "type": "github"
       }
     },
+    "hex-nixstation": {
+      "inputs": {
+        "home-manager": "home-manager_3",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795753633,
+        "narHash": "sha256-mh9XttVKshYskQnxn928tqqFxGoVnZgiu4YKmPUvw24=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "7ae9c033e251cd197f07d8503b7cc647912ef13a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "7ae9c033e251cd197f07d8503b7cc647912ef13a",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -390,6 +412,27 @@
       "inputs": {
         "nixpkgs": [
           "hex",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1787797243,
+        "narHash": "sha256-8+Q7NOB7RPajRjA4pbCDLzqH+MTjnG9x6LUPLfL2joA=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "99c9ec63390f1d8c14d95d9e8b17cc29cfbd4e11",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager_3": {
+      "inputs": {
+        "nixpkgs": [
+          "hex-nixstation",
           "nixpkgs"
         ]
       },
@@ -982,6 +1025,7 @@
         "hedgedoc-mcp": "hedgedoc-mcp",
         "hermes-agent": "hermes-agent",
         "hex": "hex",
+        "hex-nixstation": "hex-nixstation",
         "hyprland": "hyprland",
         "llama-cpp": "llama-cpp",
         "nixos-hardware": "nixos-hardware",

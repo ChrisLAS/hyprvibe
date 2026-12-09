@@ -68,6 +68,12 @@
       url = "github:anomalyco/hex/v3.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Nixstation uses the Hex 3.5.2 revision validated for its desktop session.
+    hex-nixstation = {
+      url = "github:anomalyco/hex/7ae9c033e251cd197f07d8503b7cc647912ef13a";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
