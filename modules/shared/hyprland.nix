@@ -105,6 +105,17 @@ in
       xwayland.enable = true;
     };
 
+    # Keep XWayland sockets through tmpfiles cleanup and NixOS reactivation.
+    # Clear stale display sockets only at boot and keep the other upstream rules.
+    environment.etc."tmpfiles.d/x11.conf".source = pkgs.runCommand "hyprvibe-x11-tmpfiles.conf" { } ''
+      sed -E '/^[dD]!?[[:blank:]]+\/tmp\/\.X11-unix[[:blank:]]/d' \
+        ${config.systemd.package}/example/tmpfiles.d/x11.conf > "$out"
+      cat >> "$out" <<'EOF'
+      d /tmp/.X11-unix 1777 root root -
+      r! /tmp/.X11-unix/X[0-9]*
+      EOF
+    '';
+
     # Load the complete immutable composition directly. The home-directory
     # links below are for inspection and editing convenience, not startup.
     environment.sessionVariables = {
