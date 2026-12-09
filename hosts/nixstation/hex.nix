@@ -12,8 +12,7 @@
   settings = (pkgs.formats.json {}).generate "hex-shortcuts.json" {
     dictation_hotkey = "f8";
     shortcut_mode = "hold";
-    "capture.enabled" = true;
-    "capture.hotkey" = "f9";
+    "capture.enabled" = false;
   };
   waitForSession = pkgs.writeShellApplication {
     name = "hex-wait-for-session";
@@ -46,7 +45,7 @@ in {
   # Match the upstream user service without introducing Home Manager.
   # This target starts after Hyprland imports the display environment.
   systemd.user.services.hex = {
-    description = "Hex local voice dictation and Annotate";
+    description = "Hex local voice dictation";
     wantedBy = [sessionTarget];
     after = [sessionTarget];
     partOf = [sessionTarget];

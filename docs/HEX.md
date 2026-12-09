@@ -5,14 +5,11 @@ and started by `hosts/nixstation/hex.nix` as a systemd user service for the
 primary user. It follows `nixos-fake-graphical-session.target`, after Hyprland
 imports the Wayland environment, and stops with the desktop session.
 
-The host's Hyprland config binds F8 to dictation and F9 to Annotate through
-Hex's stable `anomaly.hex:dictation` and `anomaly.hex:capture` portal actions.
-Hold F8 to dictate and release it to
-transcribe and paste. Tap F9 to start or finish Annotate; hold it while
-recording to draw. Annotate may ask for screen-sharing permission. Sending
-captures to OpenCode also needs a running OpenCode service.
+Hyprland binds F8 to Hex's `anomaly.hex:dictation` portal action. Hold F8 to
+dictate and release it to transcribe and paste. The service disables Annotate,
+Hex's screen capture feature, at startup.
 
-The service reapplies only the declared shortcut settings before starting.
+The service reapplies the declared dictation and capture settings before starting.
 Other preferences, history, and downloaded models remain in
 `~/.local/share/hex`. No model download happens during NixOS activation.
 Use the system application launcher or `hex` to open Settings. Autostart is
@@ -40,7 +37,7 @@ tests merely to reduce build time.
 
 The initial compatibility build passed 1,345 tests (19 ignored), initialized
 the RX 570 through Vulkan, and opened the window and tray without a loader
-workaround. Physical F8/F9 checks after deployment remain necessary.
+workaround.
 
 ## Validation and deployment
 
@@ -48,20 +45,21 @@ workaround. Physical F8/F9 checks after deployment remain necessary.
 nix build .#nixosConfigurations.nixstation.config.programs.hex.package
 systemctl --user status hex.service
 hex status --json
+hex settings get capture.enabled
 hyprctl globalshortcuts
 journalctl --user -b -u hex.service
 hex logs --process -n 40
 ```
 
-The service being active only confirms the background process is running.
-Check that `listener.running` is true and that `hyprctl globalshortcuts`
-lists both actions. Open the launcher separately to verify the window.
+Check that `listener.running` is true, `hex settings get capture.enabled`
+prints `false`, and `hyprctl globalshortcuts` lists the dictation action.
+Open the launcher separately to verify the window.
 
 Use the owning `nixstation-update` workflow for full validation and boot
 staging. Do not live-switch or reboot without explicit approval.
 
 After the first staged boot, verify a single Hex process, the tray and
-window, F8 dictation/paste, F9 Annotate, and startup after logging in again.
+window, F8 dictation and paste, and startup after logging in again.
 Then retire the temporary `~/.local/bin/hex-nix` launcher. The old
 Hex-managed desktop entry is archived automatically on service startup.
 Preserve user data and models.
