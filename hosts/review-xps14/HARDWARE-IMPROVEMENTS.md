@@ -7,7 +7,7 @@ Research and read-only baseline: 2026-11-12. This is a validation plan, not a cl
 - All four CS35L57 amplifier probes fail on speaker-ID GPIO with EBUSY.
 - intel_cvs owns controller 1 pin 20 as wake; SOF 2.14.1.1 boots and matching 10280db9 amplifier firmware exists.
 - Added a host-scoped kernel patch replacing the exclusive CVS wake GPIO request with ACPI IRQ lookup. Camera driver remains enabled.
-- Patch applies without offsets to official v7.3.1; full kernel build and new boot required before calling this fixed.
+- Linux 7.3.9 includes the same ACPI wake IRQ lookup in drivers/media/i2c/cvs/core.c. The local 7.3.1 patch was retired. Verify speakers and camera after boot.
 - Preserve the previous boot generation. Do not unload the live camera stack or reboot implicitly.
 - After boot: inspect /proc/asound/cards, amp probe/firmware logs, wpctl status; test speakers at low volume, headphone jack, microphone, camera, and suspend/resume.
 - Never use another laptop's amplifier tuning files.
