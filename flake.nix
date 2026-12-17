@@ -107,7 +107,17 @@
           # Upstream's autoPatchelf'd pm Node crashes in the dynamic loader on
           # Nixstation, even for --version. Use the same release built natively
           # by nixpkgs; upstream still owns npm and Electron's native ABI.
-          pmPackages = (final.callPackage (hermes-agent + "/nix/pm-packages.nix") {}) // {
+          pmPackages = (final.callPackage (hermes-agent + "/nix/pm-packages.nix") {
+            # Hermes 1.0.4 applies a header-overlap fix against patchelf 0.19.2.
+            # Nixpkgs reverted to 0.15.2, which cannot take that patch.
+            patchelf = final.patchelf.overrideAttrs {
+              version = "0.19.2";
+              src = final.fetchurl {
+                url = "https://github.com/NixOS/patchelf/releases/download/0.19.2/patchelf-0.19.2.tar.bz2";
+                hash = "sha256-1K2aTlxongkRnOLzCpSw6LT5jHhZASPqIWZeNMaSiAE=";
+              };
+            };
+          }) // {
             node = final.nodejs_26;
           };
         };
