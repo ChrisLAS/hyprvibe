@@ -4,7 +4,12 @@ let
     system = "x86_64-linux";
     specialArgs = { inherit self; inputs = self.inputs; };
     modules = [
-      hyprland.nixosModules.default
+      {
+        programs.hyprland = {
+          package = hyprland.packages.x86_64-linux.hyprland;
+          portalPackage = hyprland.packages.x86_64-linux.xdg-desktop-portal-hyprland;
+        };
+      }
       hex.nixosModules.hex
       self.inputs.sops-nix.nixosModules.sops
       self.inputs.dankcalendar.nixosModules.default
