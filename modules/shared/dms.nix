@@ -136,6 +136,11 @@ in
           chmod -R u+w ../quickshell
           patch --batch --fuzz=0 -d ../quickshell -p1 < ${../../patches/dms-external-notifications.patch}
         '' + (old.preBuild or "");
+        # Dux 2.1.2 claims Hokum's bus name even with the QML server disabled.
+        # systemd rejects an empty BusName= drop-in. Keep Type=notify intact.
+        postInstall = (old.postInstall or "") + ''
+          sed -i '/^BusName=org[.]freedesktop[.]Notifications$/d' "$out/lib/systemd/user/dms.service"
+        '';
         # Shorten only the IPC test fixture's directory prefix. Go 1.27 uses
         # GOTMPDIR for both test binaries and t.TempDir, and Colony /tmp is
         # noexec, so changing the Go environment is not the right workaround.
@@ -242,8 +247,6 @@ in
     systemd.user.services.dms = {
       after = [ "hyprvibe-setup-dms.service" ];
       requires = [ "hyprvibe-setup-dms.service" ];
-      # Dux 2 ships Type=notify without the obsolete Notifications BusName.
-      # Preserve its readiness handshake instead of downgrading it to simple.
     };
   };
 }
