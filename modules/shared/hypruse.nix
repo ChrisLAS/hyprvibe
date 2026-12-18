@@ -61,7 +61,6 @@ in {
       type = lib.types.attrsOf lib.types.str;
       default = {
         nixstation = "100.75.168.43";
-        nixvader = "100.112.13.59";
       };
       description = "Stable host identities and Tailscale listener addresses";
     };
