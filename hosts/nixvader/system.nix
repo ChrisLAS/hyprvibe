@@ -68,7 +68,7 @@ in {
     kittyConfig.enable = true;
   };
   hyprvibe.opencode2Client.enable = true;
-  hyprvibe.hypruse.enable = true;
+  hyprvibe.hypruse.enable = false;
   hyprvibe.herdr = {
     enable = true;
     ghostty.primaryFont = "DejaVu Sans Mono";
