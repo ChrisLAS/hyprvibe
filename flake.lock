@@ -242,45 +242,6 @@
         "type": "github"
       }
     },
-    "flake-utils_3": {
-      "inputs": {
-        "systems": "systems_3"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "freshrss-mcp": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1771692670,
-        "narHash": "sha256-VWNxvwgcPcxRbd8HCQuA62dSupNFD5RREKIfoSfVs1U=",
-        "owner": "ChrisLAS",
-        "repo": "freshrss-mcp",
-        "rev": "d29915e0a2e1c9ba8d9000813a6497da93463de1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ChrisLAS",
-        "repo": "freshrss-mcp",
-        "type": "github"
-      }
-    },
     "gogcli-src": {
       "flake": false,
       "locked": {
@@ -300,7 +261,7 @@
     },
     "googleworkspace-cli": {
       "inputs": {
-        "flake-utils": "flake-utils_3",
+        "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -547,7 +508,7 @@
           "nixpkgs"
         ],
         "pre-commit-hooks": "pre-commit-hooks",
-        "systems": "systems_4",
+        "systems": "systems_3",
         "xdph": "xdph"
       },
       "locked": {
@@ -945,22 +906,6 @@
         "type": "github"
       }
     },
-    "nixpkgsPgsearch": {
-      "locked": {
-        "lastModified": 1775063242,
-        "narHash": "sha256-ZsrFe1yRDip3/k1RMx7xbBhvToCkD/bnyZFElnRZtRY=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "c8c34e946ef639a0e1e7ddfc3f3aac1cfecb43a9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "c8c34e946ef639a0e1e7ddfc3f3aac1cfecb43a9",
-        "type": "github"
-      }
-    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1797333387,
@@ -1091,7 +1036,6 @@
         "codex-cli-nix": "codex-cli-nix",
         "colony-client": "colony-client",
         "dankcalendar": "dankcalendar",
-        "freshrss-mcp": "freshrss-mcp",
         "gogcli-src": "gogcli-src",
         "googleworkspace-cli": "googleworkspace-cli",
         "hedgedoc-mcp": "hedgedoc-mcp",
@@ -1102,7 +1046,6 @@
         "llama-cpp": "llama-cpp",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgsPgsearch": "nixpkgsPgsearch",
         "opencode-plugin-nixpkgs": "opencode-plugin-nixpkgs",
         "prettyswitch": "prettyswitch",
         "sops-nix": "sops-nix",
@@ -1202,21 +1145,6 @@
       }
     },
     "systems_3": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_4": {
       "locked": {
         "lastModified": 1689347949,
         "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",

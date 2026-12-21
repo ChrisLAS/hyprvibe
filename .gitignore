@@ -8,3 +8,22 @@ __pycache__/
 # Beads / Dolt files (added by bd init)
 .dolt/
 .beads-credential-key
+
+# Keep local inventories and credentials out of the public tree.
+/configs/remote-hosts.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Editor backups and accidental local paths
+*.backup
+*.backup-*
+*.tmp
+*.bak
+*.swp
+*~
+/~/
+/.services.redirect-test

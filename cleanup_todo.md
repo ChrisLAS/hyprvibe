@@ -2,7 +2,7 @@
 
 Goal: remove the currently unused gaming stack from `nixstation`, including
 32-bit graphics and audio support. Keep the cleanup host-specific; do not change
-gaming support on `nixbook` or `rvbee`.
+gaming support on `nixbook`.
 
 This document is a checklist only. None of the changes below have been applied.
 

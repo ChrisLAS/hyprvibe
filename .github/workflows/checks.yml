@@ -1,0 +1,39 @@
+name: Repository checks
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+      - name: Scan tracked files and incoming commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          scanner=$(nix build --no-link --print-out-paths github:NixOS/nixpkgs/0e38b80e89954d74990f056730ca713b6d95cdd6#gitleaks)
+          tree=$(mktemp -d)
+          git archive HEAD | tar -x -C "$tree"
+          "$scanner/bin/gitleaks" dir --redact "$tree"
+          if git rev-parse --verify --quiet "$BASE^{commit}" >/dev/null; then
+            "$scanner/bin/gitleaks" git --redact --log-opts="$BASE..HEAD" .
+          fi
+      - name: Evaluate active NixOS systems
+        run: |
+          for host in nixbook nixstation nixvader review-xps14; do
+            nix eval --no-write-lock-file ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
+          done
+      - name: Test desktop migration and activation
+        run: |
+          python3 scripts/test-dms-profile-migration.py
+          python3 scripts/test-activation-resilience.py

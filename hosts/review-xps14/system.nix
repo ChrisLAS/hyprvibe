@@ -35,7 +35,7 @@
     PermitRootLogin = "no";
   };
 
-  # Match the standard Hyprvibe gaming setup without RVBee's VR overrides.
+  # Match the standard Hyprvibe gaming setup.
   programs.gamemode.enable = true;
   programs.steam = {
     enable = true;

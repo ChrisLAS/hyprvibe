@@ -1,8 +1,6 @@
 # Hokum desktop notifications
 
-All four Hyprvibe desktops use the shared Hokum module: **Nixstation** (studio
-workstation, multi-monitor DMS), **Nixvader** (Dell Latitude, DMS), **Nixbook** and
-**RVBee** (legacy Waybar shell). Shell choice no longer changes the notification
+The shared Hokum module provides desktop notifications. Shell choice does not change the notification
 server. `notify-send` and applications keep using `org.freedesktop.Notifications`.
 
 ## Durable ownership
@@ -120,7 +118,6 @@ Verified boot staging as of 2026-10-28 (not live desktop acceptance):
 | Nixstation | 375 | `9f75179` | Boot-stage receipt verified; running DMS unchanged |
 | Nixbook | 102 | `c44a980` | ESP assets verified; running Hyprland/Dunst unchanged |
 | Nixvader | 81 | `5c81a5d` | Boot-stage receipt verified; running DMS unchanged |
-| RVBee | — | Shared source published | Offline; not deployed |
 
 Exact outputs/receipts and remaining operational issues are recorded in
 `.beads/hokum-notifications.md` and `.beads/nixbook-update-20261028.md`.
