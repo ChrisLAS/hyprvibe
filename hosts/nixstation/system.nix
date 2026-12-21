@@ -1380,7 +1380,8 @@ in {
   # filesystem.  The user has linger enabled, so this is started at boot and
   # does not depend on an interactive shell being opened.
   systemd.tmpfiles.rules = [
-    "d /mnt/horse 0755 ${userName} ${userGroup} -"
+    # Create before the user mounts FUSE. Periodic root cleanup cannot traverse it.
+    "d! /mnt/horse 0755 ${userName} ${userGroup} -"
     "d /scary/Dropbox/Chris\\x20Fisher/100-uplink 0750 ${userName} ${userGroup} -"
   ];
 
