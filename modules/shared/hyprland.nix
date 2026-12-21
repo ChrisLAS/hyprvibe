@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  hyprland,
   config,
   ...
 }:
@@ -101,6 +102,8 @@ in
 
   config = lib.mkIf cfg.enable {
     programs.hyprland = {
+      package = hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      portalPackage = hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
       enable = true;
       xwayland.enable = true;
     };

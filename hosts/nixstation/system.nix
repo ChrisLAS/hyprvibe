@@ -2,9 +2,9 @@
   config,
   lib,
   pkgs,
-  hyprland,
   ...
 }: let
+  desktopScripts = pkgs.callPackage ../../pkgs/desktop-scripts.nix { hostScripts = ./scripts; };
   # Hyprvibe user options (from modules/shared/user.nix)
   userName = config.hyprvibe.user.name;
   userGroup = config.hyprvibe.user.group;
@@ -569,8 +569,6 @@ in {
   programs.syncshell-dms.enable = true;
 
   imports = [
-    # Import the Hyprland flake module
-    hyprland.nixosModules.default
     # Import your hardware configuration
     ./hardware-configuration.nix
     ../../modules/sunshine-tailscale.nix
@@ -600,11 +598,11 @@ in {
   hyprvibe.hyprland.hyprpaperTemplate = ./hyprpaper.conf;
   hyprvibe.hyprland.hyprlockTemplate = ./hyprlock.conf;
   hyprvibe.hyprland.hypridleConfig = ./hypridle.conf;
-  hyprvibe.hyprland.scriptsDir = ./scripts;
+  hyprvibe.hyprland.scriptsDir = desktopScripts;
   hyprvibe.waybar.enable = true;
   hyprvibe.waybar.configPath = ./waybar.json;
   hyprvibe.waybar.stylePath = ./waybar.css;
-  hyprvibe.waybar.scriptsDir = ./scripts;
+  hyprvibe.waybar.scriptsDir = desktopScripts;
   hyprvibe.waybar.extraConfigs = [
     {
       source = ./waybar-simple.json;

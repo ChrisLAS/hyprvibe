@@ -11,13 +11,10 @@ configs/
 ├── hyprland-base.lua
 ├── hyprland-default.lua
 ├── hyprland-monitors-nixbook.lua
-├── hyprland-monitors-nixstation.lua
-├── hyprland-monitors-rvbee.lua
-└── hyprland-monitors-rvbee-120hz.lua
+└── hyprland-monitors-nixstation.lua
 hosts/
 ├── nixbook/hyprland.lua
-├── nixstation/hyprland.lua
-└── rvbee/hyprland.lua
+└── nixstation/hyprland.lua
 ```
 
 `configs/hyprland-base.lua` contains shared appearance, input, animations,
@@ -81,7 +78,6 @@ For declarative changes, edit the appropriate tracked monitor module and rebuild
 
 - `configs/hyprland-monitors-nixstation.lua`
 - `configs/hyprland-monitors-nixbook.lua`
-- `configs/hyprland-monitors-rvbee-120hz.lua`
 
 ## Adding a host
 

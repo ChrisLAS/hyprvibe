@@ -10,11 +10,6 @@
     baud.url = "github:baud-terminal/baud";
     # Match both backend TUI plugin store paths independently of host updates.
     opencode-plugin-nixpkgs.url = "github:NixOS/nixpkgs/e554fab72f81915600f3f449b786fd9af40439a5";
-    nixpkgsPgsearch.url = "github:nixos/nixpkgs/c8c34e946ef639a0e1e7ddfc3f3aac1cfecb43a9";
-    # musnix.url = "github:musnix/musnix";
-    # musnix.inputs.nixpkgs.follows = "nixpkgs";
-    # companion.url = "github:noblepayne/bitfocus-companion-flake";
-    # companion.inputs.nixpkgs.follows = "nixpkgs";
 
     prettyswitch.url = "github:noblepayne/pretty-switch";
     prettyswitch.inputs.nixpkgs.follows = "nixpkgs";
@@ -33,9 +28,6 @@
     # HedgeDoc MCP tracks upstream via flake.lock; update deliberately.
     hedgedoc-mcp.url = "github:noblepayne/hedgedoc-mcp";
     hedgedoc-mcp.inputs.nixpkgs.follows = "nixpkgs";
-
-    freshrss-mcp.url = "github:ChrisLAS/freshrss-mcp";
-    freshrss-mcp.inputs.nixpkgs.follows = "nixpkgs";
 
     dankcalendar.url = "github:AvengeMedia/dankcalendar";
     dankcalendar.inputs.nixpkgs.follows = "nixpkgs";
@@ -82,7 +74,6 @@
     prettyswitch,
     hyprland,
     codex-cli-nix,
-    freshrss-mcp,
     dankcalendar,
     syncshell-dms,
     sops-nix,
@@ -107,7 +98,17 @@
           # Upstream's autoPatchelf'd pm Node crashes in the dynamic loader on
           # Nixstation, even for --version. Use the same release built natively
           # by nixpkgs; upstream still owns npm and Electron's native ABI.
-          pmPackages = (final.callPackage (hermes-agent + "/nix/pm-packages.nix") {}) // {
+          pmPackages = (final.callPackage (hermes-agent + "/nix/pm-packages.nix") {
+            # Hermes 1.0.4 applies a header-overlap fix against patchelf 0.19.2.
+            # Nixpkgs reverted to 0.15.2, which cannot take that patch.
+            patchelf = final.patchelf.overrideAttrs {
+              version = "0.19.2";
+              src = final.fetchurl {
+                url = "https://github.com/NixOS/patchelf/releases/download/0.19.2/patchelf-0.19.2.tar.bz2";
+                hash = "sha256-1K2aTlxongkRnOLzCpSw6LT5jHhZASPqIWZeNMaSiAE=";
+              };
+            };
+          }) // {
             node = final.nodejs_26;
           };
         };
@@ -230,37 +231,6 @@
 
     nixosConfigurations = {
       review-xps14 = import ./hosts/review-xps14 { inherit self nixpkgs hyprland hermesAgentOverlay hex; };
-      rvbee = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          deterministicFhsModule
-          ./hosts/rvbee/system.nix
-          ./hosts/rvbee/ai-memory-stack.nix
-          # Shared overlays for custom flake packages
-          (
-            {...}: {
-              nixpkgs.overlays = [
-                (import ./overlays/gogcli.nix gogcli-src)
-                (final: prev: {
-                  gws = googleworkspace-cli.packages.${prev.stdenv.hostPlatform.system}.default;
-                  codex-latest = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.default;
-                  codex-node = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.codex-node;
-                  codex-acp = final.callPackage ./pkgs/codex-acp.nix {};
-                  codexbar = final.callPackage ./pkgs/codexbar.nix {};
-                })
-                hermesAgentOverlay
-              ];
-            }
-          )
-          prettySwitchModule
-          freshrss-mcp.nixosModules.default
-          sops-nix.nixosModules.sops
-        ];
-        specialArgs = {
-          inherit self hyprland;
-          inputs = self.inputs;
-        };
-      };
       nixstation = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [

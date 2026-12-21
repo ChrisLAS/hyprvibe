@@ -127,7 +127,6 @@ case "${1:-help}" in
         echo ""
         echo "Examples:"
         echo "  $0 setup nixstation       # Full setup for nixstation"
-        echo "  $0 setup rvbee            # Full setup for rvbee"
         echo "  $0 detect                 # Just detect monitors"
         echo "  $0 apply nixstation       # Apply existing config"
         ;;

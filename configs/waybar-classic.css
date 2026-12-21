@@ -1,4 +1,4 @@
-/* RVBEE-inspired Waybar theme */
+/* classic Waybar theme */
 * { font-family: "FiraCode Nerd Font", "Fira Code", monospace; font-size: 12pt; }
 window#waybar { background: rgba(10, 10, 16, 0.75); color: #e6e6e6; border-bottom: 2px solid #00ffd2; }
 #workspaces { padding: 0 8px; background: transparent; border: none; margin: 0 4px; }

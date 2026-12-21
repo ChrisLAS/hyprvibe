@@ -3,7 +3,6 @@
   lib,
   pkgs,
   self,
-  hyprland,
   hex,
   ...
 }: let
@@ -17,7 +16,6 @@
 in {
   imports = [
     hex.nixosModules.hex
-    hyprland.nixosModules.default
     ./hardware-configuration.nix
     ./flatpak.nix
     ./firefox-mcp.nix

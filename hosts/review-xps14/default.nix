@@ -2,9 +2,8 @@
 let
   installed = nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-    specialArgs = { inherit self; inputs = self.inputs; };
+    specialArgs = { inherit self hyprland; inputs = self.inputs; };
     modules = [
-      hyprland.nixosModules.default
       hex.nixosModules.hex
       self.inputs.sops-nix.nixosModules.sops
       self.inputs.dankcalendar.nixosModules.default

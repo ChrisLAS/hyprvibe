@@ -36,7 +36,7 @@ class ActivationResilience(unittest.TestCase):
             home = root / "home"
             (root / "scripts").mkdir()
             body = snippet("waybar").replace("/home/chrisf", str(home))
-            body = re.sub(r"/nix/store/[a-z0-9]+-scripts", str(root / "scripts"), body)
+            body = re.sub(r"/nix/store/[a-z0-9]+-(?:hyprvibe-desktop-)?scripts", str(root / "scripts"), body)
             self.assertNotIn("/home/chrisf", body)
             trap = ('echo "hyprland warning"' if hyprland_trap
                     else '_status=1 _localstatus=$?')

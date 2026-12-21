@@ -2,11 +2,11 @@
   config,
   lib,
   pkgs,
-  hyprland,
   ...
 }:
 
 let
+  desktopScripts = pkgs.callPackage ../../pkgs/desktop-scripts.nix { hostScripts = ./scripts; openRouter = true; };
   # Hyprvibe user options (from modules/shared/user.nix)
   userName = config.hyprvibe.user.name;
   userGroup = config.hyprvibe.user.group;
@@ -375,8 +375,6 @@ let
 in
 {
   imports = [
-    # Import the Hyprland flake module
-    hyprland.nixosModules.default
     # Import your hardware configuration
     ./hardware-configuration.nix
     # Shared scaffolding (non-host-specific)
@@ -405,13 +403,13 @@ in
   hyprvibe.hyprland.hyprpaperTemplate = ./hyprpaper.conf;
   hyprvibe.hyprland.hyprlockTemplate = ./hyprlock.conf;
   hyprvibe.hyprland.hypridleConfig = ./hypridle.conf;
-  hyprvibe.hyprland.scriptsDir = ./scripts;
+  hyprvibe.hyprland.scriptsDir = desktopScripts;
   hyprvibe.hyprland.wallpaperBackend = "swaybg"; # switch from hyprpaper (crashes with SIGSEGV on nixbook)
   # Intel GPU - no AMD-specific configuration needed
   hyprvibe.waybar.enable = true;
   hyprvibe.waybar.configPath = ./waybar.json;
   hyprvibe.waybar.stylePath = ./waybar.css;
-  hyprvibe.waybar.scriptsDir = ./scripts;
+  hyprvibe.waybar.scriptsDir = desktopScripts;
   hyprvibe.system.enable = true;
   hyprvibe.opencode.enable = true;
   # Power management: Performance-biased with manual low-power mode

@@ -35,7 +35,7 @@
     PermitRootLogin = "no";
   };
 
-  # Match the standard Hyprvibe gaming setup without RVBee's VR overrides.
+  # Match the standard Hyprvibe gaming setup.
   programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
@@ -86,15 +86,7 @@
     efi.canTouchEfiVariables = true;
   };
   hyprvibe.system.kernelPackages = pkgs.linuxPackages_latest;
-  # DA14260: CVS camera wake GPIO collides with all four audio amplifiers.
-  # Preserve camera IRQ support without reserving the shared speaker-ID line.
-  # Provenance and boot validation: HARDWARE-IMPROVEMENTS.md.
-  boot.kernelPatches = [
-    {
-      name = "intel-cvs-shared-wake-gpio";
-      patch = ./patches/intel-cvs-wake-irq.patch;
-    }
-  ];
+  # Linux 7.3.9 includes the Intel CVS wake IRQ fix for the shared speaker GPIO.
   # Intel pstate's powersave governor still boosts; power-profiles-daemon
   # supplies balanced/performance/power-saver without pinning the review to
   # Nixvader's maximum-performance and disabled-deep-idle configuration.

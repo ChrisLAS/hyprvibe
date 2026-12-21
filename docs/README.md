@@ -1,35 +1,10 @@
-# Hyprvibe
+# Desktop reference
 
-A flake-based NixOS configuration with Hyprland window manager support.
-
-Host operations:
-
-- [Nixvader handoff and resume workbook](NIXVADER_HANDOFF.md)
-- [Colony opt-in remote builder](COLONY_REMOTE_BUILDER.md)
-- [Hokum notification fleet and rollout](NOTIFICATIONS.md)
-
-Tuned to squeeze every bit of performance out of your system. It's not in a drop-and-go state, but if you're willing to tweak a few things *(like replacing my username)*, you should be mostly set. 
-
-There are a few ways we could improve for easier sharing. I'd appreciate suggestions/PRs. 
-
-
-## Structure
-
-```
-.
-├── flake.nix                    # Main flake configuration
-├── hosts/
-│   └── rvbee/
-│       ├── system.nix           # Main system configuration
-│       ├── hardware-configuration.nix  # Hardware-specific config
-│       ├── hyprland.lua         # Hyprland window manager config
-│       └── waybar.json          # Waybar status bar config
-└── README.md                    # This file
-```
+See the [project overview](../README.md) for the active fleet and validation commands. The notes below describe the original Waybar setup. Keybindings can differ by host.
 
 ### Full system overview
 
-![Screenshot](screenshotv4.jpg)
+![Screenshot](../screenshotv4.jpg)
 
 
 - **Hyprland/Wayland desktop**
