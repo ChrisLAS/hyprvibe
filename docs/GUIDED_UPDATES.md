@@ -60,18 +60,30 @@ Validation builds the exact committed candidate and checks NixOS assertions.
 `commit` promotes that same snapshot, preserving its identity. No independent
 shared Beads database migration is needed for this workflow.
 
-Nixvader uses `/home/chrisf/build/config` on `main` and systemd-boot. Nixstation
-uses BIOS GRUB. Publish Nixstation configuration changes on `main`. The
-installed updater still expects `rollout/opencode2-nixstation` in
-`/home/chrisf/build/config/hyprvibe`. From that branch in the owning checkout,
-fast-forward its deployment ref to the published `main` revision before
-starting a new validation.
+Both desktops track `main`. Nixvader uses `/home/chrisf/build/config` and
+systemd-boot. Nixstation uses `/home/chrisf/build/config/hyprvibe` and BIOS GRUB.
+
+### Nixstation transition from the old rollout branch
+
+Check `jq .preflight /etc/colony-stage-policy.json` on the running generation.
+If it still requires `rollout/opencode2-nixstation`, the installed wrapper
+also expects that branch. For the first boot into the new policy, use the
+following commands from a clean owning checkout. Stop if the fast-forward or
+validation fails. Do not reuse a receipt from before the history rewrite.
 
 ```console
 git fetch origin
+git switch rollout/opencode2-nixstation
 git merge --ff-only origin/main
 git push origin HEAD:refs/heads/rollout/opencode2-nixstation
+nixstation-update validate
+nixstation-update boot
 ```
+
+After a separately approved reboot, verify that preflight requires `main`,
+then run `git switch main`, `git pull --ff-only` and `nixstation-update health`.
+The temporary rollout branch can then be retired. Subsequent updates use
+the normal commands above.
 
 Boot staging requires a clean owning checkout, exact published branch revision,
 matching validation receipt, retained output, dry activation and exact boot
