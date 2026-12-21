@@ -28,12 +28,5 @@ jobs:
           if git rev-parse --verify --quiet "$BASE^{commit}" >/dev/null; then
             "$scanner/bin/gitleaks" git --redact --log-opts="$BASE..HEAD" .
           fi
-      - name: Evaluate active NixOS systems
-        run: |
-          for host in nixbook nixstation nixvader review-xps14; do
-            nix eval --no-write-lock-file ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
-          done
-      - name: Test desktop migration and activation
-        run: |
-          python3 scripts/test-dms-profile-migration.py
-          python3 scripts/test-activation-resilience.py
+      - name: Evaluate public hosts, parse private host modules and test migration
+        run: scripts/check-fleet.sh --public

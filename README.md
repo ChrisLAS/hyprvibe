@@ -52,5 +52,11 @@ Follow the [guided update procedure](docs/GUIDED_UPDATES.md) for Nixstation
 and Nixvader. Read the [Colony builder notes](docs/COLONY_REMOTE_BUILDER.md)
 before selecting a remote build. Boot staging and rebooting are separate steps.
 
-Pushes and pull requests run Gitleaks, evaluate all four systems and test
-desktop migration and activation in temporary directories.
+GitHub Actions runs Gitleaks and `scripts/check-fleet.sh --public`. This
+evaluates Nixbook and the XPS, checks Nixstation and Nixvader module syntax,
+and tests desktop migration.
+
+Run `scripts/check-fleet.sh` before publishing fleet changes. It evaluates all
+four systems and checks migration, activation and the Nixstation staging
+branch. Nixstation and Nixvader import the private `nomad-nixos` repository,
+so the full check requires read access.
