@@ -1255,9 +1255,9 @@ in {
     };
   };
 
-  # Keep the local cloned Lore voice warm between turns.  The Python runtime,
-  # model cache, and private reference codes are provisioned in the user's
-  # state; Nix owns the launcher, service, and all paths/configuration.
+  # Keep the offline voice models in persistent user data. Both downloads
+  # require approval and cannot be repopulated by the offline service.
+  # The venv uses a user-owned Python 3.13 GC root alongside it.
   systemd.user.services.voice-pe-neutts = {
     description = "Local NeuTTS Lore voice server";
     after = ["network-online.target"];
@@ -1281,8 +1281,8 @@ in {
     };
     environment = {
       VOICE_PE_NEUTTS_PYTHON = "${homeDir}/.local/share/voice-pe/neutts-venv/bin/python";
-      VOICE_PE_NEUTTS_BACKBONE = "${homeDir}/.cache/huggingface/hub/models--neuphonic--neutts-nano-q4-gguf/snapshots/8ae1694877fdf9d7c4a7bee2cc9775ba7eab3923/neutts-nano-Q4_0.gguf";
-      VOICE_PE_NEUTTS_CODEC = "${homeDir}/.cache/huggingface/hub/models--neuphonic--neucodec-onnx-decoder-int8/snapshots/706f4bd5fcc39b039c333d5407f58b0075dcee07/model.onnx";
+      VOICE_PE_NEUTTS_BACKBONE = "${homeDir}/.local/share/voice-pe/models/8ae1694877fdf9d7c4a7bee2cc9775ba7eab3923/neutts-nano-Q4_0.gguf";
+      VOICE_PE_NEUTTS_CODEC = "${homeDir}/.local/share/voice-pe/models/706f4bd5fcc39b039c333d5407f58b0075dcee07/model.onnx";
       VOICE_PE_NEUTTS_REFERENCE_CODES = "${homeDir}/.local/state/voice-pe/voice-reference/lore-data-log-2-0-12s-neutts-codes.pt";
       VOICE_PE_NEUTTS_REFERENCE_TEXT = "${homeDir}/.local/state/voice-pe/voice-reference/lore-data-log-2-0-12s.txt";
       VOICE_PE_NEUTTS_LANGUAGE = "en-us";

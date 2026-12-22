@@ -66,14 +66,14 @@ class Synthesizer:
         )
         model_path = env(
             "VOICE_PE_NEUTTS_BACKBONE",
-            "/home/chrisf/.cache/huggingface/hub/models--neuphonic--"
-            "neutts-nano-q4-gguf/snapshots/8ae1694877fdf9d7c4a7bee2cc9775ba7eab3923/"
+            "/home/chrisf/.local/share/voice-pe/models/"
+            "8ae1694877fdf9d7c4a7bee2cc9775ba7eab3923/"
             "neutts-nano-Q4_0.gguf",
         )
         codec_path = env(
             "VOICE_PE_NEUTTS_CODEC",
-            "/home/chrisf/.cache/huggingface/hub/models--neuphonic--"
-            "neucodec-onnx-decoder-int8/snapshots/706f4bd5fcc39b039c333d5407f58b0075dcee07/"
+            "/home/chrisf/.local/share/voice-pe/models/"
+            "706f4bd5fcc39b039c333d5407f58b0075dcee07/"
             "model.onnx",
         )
         if not reference_codes_path.is_file():
