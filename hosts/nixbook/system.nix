@@ -459,6 +459,10 @@ in
   ];
   # Services configuration
   hyprvibe.services = {
+    jackClients = {
+      inherit (pkgs) reaper qjackctl audacity;
+      obs = config.programs.obs-studio.finalPackage;
+    };
     enable = true; # Enable baseline services (pipewire, flatpak, polkit, etc.)
     tailscale.enable = true; # Enable Tailscale via shared module (configures useRoutingFeatures = "both")
     virt.enable = true;

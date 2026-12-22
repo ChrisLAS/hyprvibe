@@ -28,7 +28,6 @@ in {
   ];
 
   hyprvibe.enable = true;
-  programs.syncshell-dms.enable = true;
   programs.hex.enable = true;
   hyprvibe.user = {
     name = "chrisf";
@@ -163,6 +162,7 @@ in {
     ];
   };
   hyprvibe.services = {
+    jackClients = { inherit (pkgs) audacity; };
     openssh.enable = true;
     tailscale.enable = true;
     virt.enable = true;

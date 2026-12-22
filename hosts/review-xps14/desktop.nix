@@ -23,7 +23,6 @@ in
       showOnLastDisplay = true;
     }) ];
   };
-  programs.syncshell-dms.enable = true;
   programs.dank-calendar = {
     enable = true;
     systemd = {

@@ -1,0 +1,13 @@
+[Unit]
+Description=Remove inactive Codex marketplace staging copies older than 14 days
+ConditionUser=@user@
+ConditionPathIsDirectory=%h/.codex/.tmp/bundled-marketplaces
+
+[Service]
+Type=oneshot
+ExecStart=@python@ -I -B @script@ --apply
+Nice=19
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=%h/.codex/.tmp/bundled-marketplaces

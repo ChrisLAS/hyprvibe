@@ -13,6 +13,7 @@ for host in "${hosts[@]}"; do
   nix eval --no-write-lock-file ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
 done
 python3 scripts/test-dms-profile-migration.py
+python3 scripts/test-codex-staging.py
 
 if [[ ${1:-} == --public ]]; then
   # These hosts import a private flake input. Still check their Nix syntax.

@@ -5,7 +5,13 @@
   pkgs,
   ...
 }: let
-  upstreamLlamaCpp = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.vulkan;
+  # Use the same upstream Vulkan recipe without the deprecated platform
+  # tests in the flake's packages output or its default Metal selection.
+  upstreamLlamaCpp = inputs.llama-cpp.legacyPackages.${pkgs.stdenv.hostPlatform.system}.llamaPackages.llama-cpp.override (args: {
+    useVulkan = true;
+    useMetalKit = false;
+    effectiveStdenv = args.stdenv // {inherit (args.stdenv.hostPlatform) isDarwin;};
+  });
   llamaCpp = upstreamLlamaCpp.overrideAttrs (old: {
     webui = old.webui.overrideAttrs (uiOld: {
       # npm writes host-relative tarball paths into this cache metadata. It is

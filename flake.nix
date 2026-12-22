@@ -84,6 +84,11 @@
     hex,
     ...
   }: let
+    # The pinned GWS flake still reads deprecated stdenv platform flags.
+    # Supply its Linux dependencies directly, keeping its Cargo recipe intact.
+    gwsFor = system: googleworkspace-cli.packages.${system}.default.overrideAttrs {
+      buildInputs = [nixpkgs.legacyPackages.${system}.libsecret];
+    };
     prettySwitchModule = {pkgs, ...}: {
       environment.systemPackages = [
         prettyswitch.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -189,7 +194,7 @@
           deterministicFhsOverlay
           (import ./overlays/gogcli.nix gogcli-src)
           (final: prev: {
-            gws = googleworkspace-cli.packages.${prev.stdenv.hostPlatform.system}.default;
+            gws = gwsFor prev.stdenv.hostPlatform.system;
             codex-latest = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.default;
             codex-node = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.codex-node;
             codex-acp = final.callPackage ./pkgs/codex-acp.nix {};
@@ -220,6 +225,13 @@
     nixosModules = {
       # New hyprvibe-prefixed exports
       hyprvibe = import ./modules/shared;
+      # SyncShell 0.2.1's module still sets programs.dms-shell.
+      hyprvibe-syncshell = {pkgs, ...}: let
+        plugin = syncshell-dms.packages.${pkgs.stdenv.hostPlatform.system}.syncshell-dms;
+      in {
+        programs.dux-shell.plugins.syncshell.src = "${plugin}/share/dms-plugins/syncshell";
+        environment.systemPackages = [plugin pkgs.syncthing pkgs.xdg-utils];
+      };
       hyprvibe-packages = import ./modules/shared/packages.nix;
       hyprvibe-desktop = import ./modules/shared/desktop.nix;
       hyprvibe-hyprland = import ./modules/shared/hyprland.nix;
@@ -241,7 +253,7 @@
             {...}: {
               nixpkgs.overlays = [
                 (final: prev: {
-                  gws = googleworkspace-cli.packages.${prev.stdenv.hostPlatform.system}.default;
+                  gws = gwsFor prev.stdenv.hostPlatform.system;
                   codex-latest = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.default;
                   codex-node = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.codex-node;
                   codex-acp = final.callPackage ./pkgs/codex-acp.nix {};
@@ -271,7 +283,7 @@
           )
           prettySwitchModule
           dankcalendar.nixosModules.default
-          syncshell-dms.nixosModules.default
+          self.nixosModules.hyprvibe-syncshell
           sops-nix.nixosModules.sops
         ];
         specialArgs = {
@@ -289,7 +301,7 @@
             {...}: {
               nixpkgs.overlays = [
                 (final: prev: {
-                  gws = googleworkspace-cli.packages.${prev.stdenv.hostPlatform.system}.default;
+                  gws = gwsFor prev.stdenv.hostPlatform.system;
                   codex-latest = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.default;
                   codex-node = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.codex-node;
                   codex-acp = final.callPackage ./pkgs/codex-acp.nix {};
@@ -317,7 +329,7 @@
               nixpkgs.overlays = [
                 (import ./overlays/gogcli.nix gogcli-src)
                 (final: prev: {
-                  gws = googleworkspace-cli.packages.${prev.stdenv.hostPlatform.system}.default;
+                  gws = gwsFor prev.stdenv.hostPlatform.system;
                   codex-latest = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.default;
                   codex-node = codex-cli-nix.packages.${prev.stdenv.hostPlatform.system}.codex-node;
                   codex-acp = final.callPackage ./pkgs/codex-acp.nix {};
@@ -348,7 +360,7 @@
           )
           prettySwitchModule
           dankcalendar.nixosModules.default
-          syncshell-dms.nixosModules.default
+          self.nixosModules.hyprvibe-syncshell
           sops-nix.nixosModules.sops
         ];
         specialArgs = {

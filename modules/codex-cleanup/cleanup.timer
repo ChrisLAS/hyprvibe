@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly Codex staging cleanup
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

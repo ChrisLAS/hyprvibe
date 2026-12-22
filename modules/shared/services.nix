@@ -6,10 +6,21 @@
 }:
 let
   cfg = config.hyprvibe.services;
+  jack = config.services.pipewire.package.jack;
+  # Preserve existing desktop entries and plugin-enabled packages. Only the
+  # JACK clients need PipeWire's libjack in their runtime library path.
+  wrapJack = name: package: lib.hiPrio (pkgs.writeShellScriptBin name ''
+    exec ${jack}/bin/pw-jack ${package}/bin/${name} "$@"
+  '');
 in
 {
   options.hyprvibe.services = {
     enable = lib.mkEnableOption "Shared baseline services (pipewire, flatpak, polkit, sudo)";
+    jackClients = lib.mkOption {
+      type = lib.types.attrsOf lib.types.package;
+      default = {};
+      description = "JACK client executable names and their installed packages.";
+    };
     openssh.enable = lib.mkEnableOption "OpenSSH server";
     tailscale.enable = lib.mkEnableOption "Tailscale";
     virt.enable = lib.mkEnableOption "Virtualization (libvirtd)";
@@ -22,8 +33,8 @@ in
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
+    environment.systemPackages = [jack] ++ lib.mapAttrsToList wrapJack cfg.jackClients;
     services.flatpak.enable = true;
     security.polkit.enable = true;
     security.rtkit.enable = true;

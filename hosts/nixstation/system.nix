@@ -566,9 +566,9 @@ in {
     enable = true;
     ghostty.primaryFont = "Fira Code";
   };
-  programs.syncshell-dms.enable = true;
 
   imports = [
+    ../../modules/codex-cleanup
     # Import your hardware configuration
     ./hardware-configuration.nix
     ../../modules/sunshine-tailscale.nix
@@ -626,6 +626,7 @@ in {
     kittyAsDefault = true;
   };
   hyprvibe.services = {
+    jackClients = { inherit (pkgs) reaper qjackctl audacity; obs = pkgs.obs-studio; };
     enable = true;
     openssh.enable = true;
     tailscale.enable = true;
@@ -817,15 +818,6 @@ in {
   services = {
     # Enable CUPS to print documents
     printing.enable = true;
-
-    # Enable sound with pipewire - PRESERVING YOUR EXISTING CONFIG
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-      jack.enable = true;
-    };
 
     # Enable touchpad support
     libinput.enable = true;

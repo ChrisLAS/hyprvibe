@@ -7,7 +7,7 @@ let
       hex.nixosModules.hex
       self.inputs.sops-nix.nixosModules.sops
       self.inputs.dankcalendar.nixosModules.default
-      self.inputs.syncshell-dms.nixosModules.default
+      self.nixosModules.hyprvibe-syncshell
       { nixpkgs.overlays = [ hermesAgentOverlay ]; }
       ./system.nix
       {

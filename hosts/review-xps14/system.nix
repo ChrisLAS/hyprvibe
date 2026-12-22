@@ -7,6 +7,7 @@
 }:
 {
   imports = [
+    ../../modules/codex-cleanup
     ./hardware-configuration.nix
     ./desktop.nix
     ./npu.nix
@@ -16,6 +17,7 @@
   ];
 
   hyprvibe.enable = true;
+  hyprvibe.services.jackClients = { inherit (pkgs) audacity; obs = pkgs.obs-studio; };
   nixpkgs.config.allowUnfree = true;
   hyprvibe.user = {
     name = "chrisf";

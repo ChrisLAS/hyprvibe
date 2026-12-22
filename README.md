@@ -54,9 +54,19 @@ before selecting a remote build. Boot staging and rebooting are separate steps.
 
 GitHub Actions runs Gitleaks and `scripts/check-fleet.sh --public`. This
 evaluates Nixbook and the XPS, checks Nixstation and Nixvader module syntax,
-and tests desktop migration.
+and tests desktop migration and Codex cleanup.
 
 Run `scripts/check-fleet.sh` before publishing fleet changes. It evaluates all
 four systems and checks migration, activation and the Nixstation staging
 branch. Nixstation and Nixvader import the private `nomad-nixos` repository,
 so the full check requires read access.
+
+On Nixstation and review-xps14, the weekly user timer
+`hyprvibe-codex-cleanup.timer` removes stale `openai-bundled.staging-<uuid>`
+copies under `~/.codex/.tmp/bundled-marketplaces`. The whole copy must be
+unchanged for 14 days. The cleaner skips links, unexpected layouts and
+copies it sees in use. Preview with `python3 scripts/clean-codex-staging.py`
+or check the last run with `journalctl --user -u hyprvibe-codex-cleanup.service`.
+
+PipeWire JACK support is scoped to the applications listed in each host's
+`hyprvibe.services.jackClients`. Use `pw-jack <command>` for other JACK clients.
