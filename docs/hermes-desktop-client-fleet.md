@@ -42,7 +42,7 @@ host.
 
 ## Package Design
 
-The root `flake.nix` selects the stable `v1.0.4` release; `flake.lock` records
+The root `flake.nix` selects the stable `v1.1.1` release; `flake.lock` records
 its exact commit. The shared `hermesAgentOverlay` derives upstream
 `minimal.hermesDesktop`, not the full `desktop` package, and overrides its
 supported `hermesAgent` argument with a failing explanatory stub. It does not
@@ -216,7 +216,7 @@ The repeatable, secret-free packaging check is:
 
 ```bash
 python3 scripts/check-hermes-desktop.py --host nixstation
-python3 scripts/check-hermes-desktop.py --host nixstation --package /nix/store/...-hermes-desktop-1.0.4 --system /nix/store/...-nixos-system-nixstation-...
+python3 scripts/check-hermes-desktop.py --host nixstation --package /nix/store/...-hermes-desktop-1.1.1 --system /nix/store/...-nixos-system-nixstation-...
 # Repeat for nixvader and review-xps14 on their owning hosts.
 ```
 

@@ -51,7 +51,7 @@
 
     # Hermes Desktop is built during nixos-rebuild instead of at launch.
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v1.0.4";
+      url = "github:NousResearch/hermes-agent/v1.1.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -95,7 +95,7 @@
       ];
     };
     hermesAgentOverlay = final: prev: let
-      desktopVersion = "1.0.4";
+      desktopVersion = "1.1.1";
       hermesMinimal =
         (builtins.getAttr prev.stdenv.hostPlatform.system hermes-agent.packages).minimal.override {
           # Preserve each owning host's reviewed Node/native dependency overlays.
