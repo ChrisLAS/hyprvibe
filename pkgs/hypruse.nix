@@ -8,25 +8,32 @@
   wtype,
   systemd,
   imagemagick,
+  libxkbcommon,
+  jq,
 }:
 python3Packages.buildPythonApplication rec {
   pname = "hypruse";
-  version = "0.10.0";
+  version = "0.17.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "IlyasKhallouki";
     repo = "hypruse";
     rev = "v${version}";
-    hash = "sha256-H7cIaLmvxKYuCad3KWwdSoMCtfKcc0JI3m+2FfyoDBo=";
+    hash = "sha256-ULrmPcXP10QAgZ6QJiOzhMoZaoJDOvD5TvuaFMn5rk0=";
   };
 
   build-system = [python3Packages.hatchling];
-  # Hypruse 0.10 requires mcp>=1.2,<2; nixpkgs now defaults to MCP 2.x.
-  # Keep older nixpkgs pins usable where the default still provides MCP 1.x.
-  dependencies = [(python3Packages.mcp_1 or python3Packages.mcp)];
+  dependencies = [python3Packages.mcp];
   nativeBuildInputs = [makeWrapper];
-  nativeCheckInputs = [python3Packages.pytestCheckHook];
+  nativeCheckInputs = [python3Packages.pytestCheckHook jq];
+
+  # As in upstream's Nix package, resolve the keymap library in the store.
+  postPatch = ''
+    substituteInPlace src/hypruse/keymap.py \
+      --replace-fail 'ctypes.util.find_library("xkbcommon")' \
+                     '"${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0"'
+  '';
 
   postInstall = ''
     wrapProgram "$out/bin/hypruse" \
@@ -55,7 +62,7 @@ python3Packages.buildPythonApplication rec {
     PY
   '';
 
-  pythonImportsCheck = ["hypruse"];
+  pythonImportsCheck = ["hypruse" "hypruse.server"];
 
   meta = {
     description = "Computer use for Hyprland over MCP";

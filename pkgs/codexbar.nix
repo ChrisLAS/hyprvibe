@@ -5,16 +5,19 @@
 , bash
 , coreutils
 , curl
+, gawk
+, glibc
+, gnugrep
 , gnused
 , jq
 , util-linux
 }:
 
 let
-  version = "0.8.0";
+  version = "0.8.5";
   src = fetchurl {
-    url = "https://raw.githubusercontent.com/mryll/codexbar/adde9b10c725b51500a2a1975bea089449034958/codexbar";
-    sha256 = "sha256-eZToejGv4+rFsHFAk7n7GXUmM83vtP/9hTNOGH2Ouio=";
+    url = "https://raw.githubusercontent.com/mryll/codexbar/3e5292621143fcaadd444ca34d71f56010fadc87/codexbar";
+    sha256 = "sha256-VbPjLV7zMOXEg4V73+mVlk6JOlGJB/aPeMoFcg15N/k=";
   };
 in
 stdenvNoCC.mkDerivation {
@@ -36,7 +39,7 @@ stdenvNoCC.mkDerivation {
     # tools to its PATH lookup. Do not move or rename the binary; codexbar is
     # invoked by Waybar as `codexbar` and must remain at $out/bin/codexbar.
     wrapProgram "$out/bin/codexbar" \
-      --prefix PATH : "${lib.makeBinPath [ bash coreutils curl gnused jq util-linux ]}"
+      --prefix PATH : "${lib.makeBinPath [ bash coreutils curl gawk glibc.bin gnugrep gnused jq util-linux ]}"
     runHook postInstall
   '';
 

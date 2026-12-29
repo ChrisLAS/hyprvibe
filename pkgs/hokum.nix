@@ -14,12 +14,12 @@
 }:
 stdenvNoCC.mkDerivation rec {
   pname = "hokum";
-  version = "0.1.1";
+  version = "0.1.3";
 
   # Stable upstream artifact, not the mutable Anomaly release-channel URL.
   src = fetchurl {
     url = "https://github.com/anomalyco/hokum/releases/download/v${version}/hokum-${version}-linux-x64";
-    hash = "sha256-BaYiAhyQwqDgyN7USzTtm7NKehAmwP9ivFiCy4bQZC8=";
+    hash = "sha256-4AyMbr0M+3xT1TXW+rfsAsL0K7JMQFfBePggElMnbUU=";
   };
   dontUnpack = true;
   nativeBuildInputs = [autoPatchelfHook makeWrapper];

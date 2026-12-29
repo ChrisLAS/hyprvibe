@@ -51,7 +51,7 @@
 
     # Hermes Desktop is built during nixos-rebuild instead of at launch.
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v1.1.1";
+      url = "github:NousResearch/hermes-agent/v1.1.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -61,9 +61,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Nixstation uses the Hex 3.5.2 revision validated for its desktop session.
+    # Pin Nixstation independently of the other desktops.
     hex-nixstation = {
-      url = "github:anomalyco/hex/7ae9c033e251cd197f07d8503b7cc647912ef13a";
+      url = "github:anomalyco/hex/v3.9.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -95,7 +95,7 @@
       ];
     };
     hermesAgentOverlay = final: prev: let
-      desktopVersion = "1.1.1";
+      desktopVersion = "1.1.2";
       hermesMinimal =
         (builtins.getAttr prev.stdenv.hostPlatform.system hermes-agent.packages).minimal.override {
           # Preserve each owning host's reviewed Node/native dependency overlays.

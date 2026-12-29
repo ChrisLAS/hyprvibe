@@ -23,8 +23,8 @@ precedence. Custom entries and symlinks are left alone.
 
 ## Runtime compatibility and build time
 
-Hex 3.5.2 includes a newer Linux UI runtime and an upstream launch fix for
-stale local API state after reboot. Hex's nixpkgs follows the system's
+Nixstation pins [Hex 3.9.1](https://github.com/anomalyco/hex/releases/tag/v3.9.1)
+independently of the other hosts. Hex's nixpkgs follows the system's
 nixpkgs. Its original pinned runtime used
 glibc 2.42, which could not load nixstation's Mesa driver requiring glibc
 2.44. Sharing nixpkgs fixes this without a custom loader wrapper.
