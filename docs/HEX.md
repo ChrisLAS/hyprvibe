@@ -9,8 +9,7 @@ Hyprland runs `hex dictation start` on F8 press and `hex dictation stop` on
 release to transcribe and paste. These commands use the running service's
 socket. The GlobalShortcuts portal can time out even when Hyprland lists
 the action, so F8 works independently of portal registration.
-The service disables Annotate,
-Hex's screen capture feature, at startup.
+The service disables Annotate, Hex's screen capture feature, at startup.
 
 The service reapplies the declared dictation and capture settings before starting.
 Other preferences, history, and downloaded models remain in
@@ -55,7 +54,8 @@ hex logs --process -n 40
 ```
 
 Check that `listener.running` is true, `hex settings get capture.enabled`
-prints `false`, and `hyprctl -j binds | jq '.[] | select(.key == "F8") | {dispatcher, release, modmask}'` lists the dictation action.
+prints `false`, and F8 has two unmodified exec bindings, one with `release`
+set to true. Hold F8 and speak in a scratch editor, then release to verify paste.
 Open the launcher separately to verify the window.
 
 Use the owning `nixstation-update` workflow for full validation and boot
