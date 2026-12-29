@@ -157,7 +157,12 @@
       hermesDesktop = hermesMinimal.hermesDesktop.override {
         hermesNpmLib = hermesMinimal.hermesNpmLib // {
           buildPnpmPackage = attrs:
-            hermesMinimal.hermesNpmLib.buildPnpmPackage (attrs // {version = desktopVersion;});
+            hermesMinimal.hermesNpmLib.buildPnpmPackage (attrs // {
+              version = desktopVersion;
+              postPatch = (attrs.postPatch or "") + ''
+                ${final.python3}/bin/python ${./patches/hermes-desktop-resume.py}
+              '';
+            });
         };
         hermesAgent = hermesLocalStub;
         installStampFile = hermesDesktopStamp;
