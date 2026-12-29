@@ -372,7 +372,13 @@
     eog
     file-roller
     celluloid
-    fragments
+    # Rust 1.100 no longer infers the unit reply for ashpd's SetSelection.
+    (fragments.overrideAttrs (old: {
+      prePatch = (old.prePatch or "") + ''
+        substituteInPlace "$cargoDepsCopy"/source-registry-*/ashpd-0.8.1/src/desktop/clipboard.rs \
+          --replace-fail 'self.0.call("SetSelection",' 'let _: () = self.0.call("SetSelection",'
+      '';
+    }))
     blanket
     metadata-cleaner
     dialect
