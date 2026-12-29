@@ -281,7 +281,8 @@
     git-annex-remote-rclone
     usbmuxd
     magic-wormhole
-    better-adb-sync
+    # Match the wheel metadata name checked by nixpkgs 27.05.
+    (better-adb-sync.overrideAttrs { pname = "betteradbsync"; })
     nextcloud-client
     gnome-firmware
     usbutils
