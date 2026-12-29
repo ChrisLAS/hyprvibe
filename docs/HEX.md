@@ -5,8 +5,11 @@ and started by `hosts/nixstation/hex.nix` as a systemd user service for the
 primary user. It follows `nixos-fake-graphical-session.target`, after Hyprland
 imports the Wayland environment, and stops with the desktop session.
 
-Hyprland binds F8 to Hex's `anomaly.hex:dictation` portal action. Hold F8 to
-dictate and release it to transcribe and paste. The service disables Annotate,
+Hyprland runs `hex dictation start` on F8 press and `hex dictation stop` on
+release to transcribe and paste. These commands use the running service's
+socket. The GlobalShortcuts portal can time out even when Hyprland lists
+the action, so F8 works independently of portal registration.
+The service disables Annotate,
 Hex's screen capture feature, at startup.
 
 The service reapplies the declared dictation and capture settings before starting.
@@ -46,13 +49,13 @@ nix build .#nixosConfigurations.nixstation.config.programs.hex.package
 systemctl --user status hex.service
 hex status --json
 hex settings get capture.enabled
-hyprctl globalshortcuts
+hyprctl -j binds | jq '.[] | select(.key == "F8") | {dispatcher, release, modmask}'
 journalctl --user -b -u hex.service
 hex logs --process -n 40
 ```
 
 Check that `listener.running` is true, `hex settings get capture.enabled`
-prints `false`, and `hyprctl globalshortcuts` lists the dictation action.
+prints `false`, and `hyprctl -j binds | jq '.[] | select(.key == "F8") | {dispatcher, release, modmask}'` lists the dictation action.
 Open the launcher separately to verify the window.
 
 Use the owning `nixstation-update` workflow for full validation and boot

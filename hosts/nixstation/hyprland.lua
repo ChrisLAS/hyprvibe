@@ -3,8 +3,9 @@ require("hyprland-base")
 require("hyprland-monitors")
 require("hyprland-local")
 
--- A modifier-free binding keeps Alt out of Hex's synthetic paste shortcut.
-hl.bind("F8", hl.dsp.global("anomaly.hex:dictation"))
+-- Portal registration can time out even when Hyprland lists the shortcut.
+hl.bind("F8", hl.dsp.exec_cmd("hex dictation start"))
+hl.bind("F8", hl.dsp.exec_cmd("hex dictation stop"), { release = true })
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("r2-mount")

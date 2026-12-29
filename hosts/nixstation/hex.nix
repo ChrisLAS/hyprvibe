@@ -23,11 +23,6 @@
     ];
     text = builtins.readFile (inputs.hex-nixstation + "/nix/wait-for-session.sh");
   };
-  waitForShortcut = pkgs.writeShellApplication {
-    name = "hex-wait-for-shortcut";
-    runtimeInputs = [config.programs.hyprland.package pkgs.coreutils pkgs.gnugrep];
-    text = builtins.readFile ./hex-wait-for-shortcut.sh;
-  };
   prepare = pkgs.writeShellApplication {
     name = "hex-prepare";
     runtimeInputs = [pkgs.coreutils pkgs.gnugrep];
@@ -68,9 +63,6 @@ in {
         (lib.getExe prepare)
       ];
       ExecStart = "${lib.getExe package} service";
-      # Hex sends READY before the portal finishes registering its shortcuts.
-      # A failed post-start check triggers the existing restart policy.
-      ExecStartPost = lib.getExe waitForShortcut;
       EnvironmentFile = "-${supportDir}/session.env";
       Restart = "on-failure";
       RestartSec = 5;
